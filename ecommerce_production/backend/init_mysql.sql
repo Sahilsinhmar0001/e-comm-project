@@ -1,0 +1,41 @@
+CREATE DATABASE IF NOT EXISTS ecomdb;
+USE ecomdb;
+
+CREATE TABLE IF NOT EXISTS products (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  sku VARCHAR(128) UNIQUE,
+  title VARCHAR(512) NOT NULL,
+  brand VARCHAR(256),
+  category VARCHAR(256),
+  subcategory VARCHAR(256),
+  description TEXT,
+  price INT NOT NULL,
+  currency VARCHAR(8) DEFAULT 'INR',
+  image_url TEXT,
+  vendor VARCHAR(64),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(256),
+  email VARCHAR(256) UNIQUE,
+  password_hash VARCHAR(512),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT,
+  amount INT NOT NULL,
+  currency VARCHAR(8) DEFAULT 'INR',
+  razorpay_order_id VARCHAR(128),
+  razorpay_payment_id VARCHAR(128),
+  status VARCHAR(64) DEFAULT 'created',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_products_category ON products(category);
+CREATE INDEX IF NOT EXISTS idx_products_sku ON products(sku);

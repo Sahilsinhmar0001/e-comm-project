@@ -1,0 +1,7 @@
+sku,title,brand,category,subcategory,description,price,image_url,vendor
+AMZ-BK-001,The Pragmatic Programmer,Addison-Wesley,Books,Programming,"Classic dev book for software engineers",59900,https://via.placeholder.com/300x300?text=Pragmatic,manual
+FK-MOB-001,Galaxy M54,Samsung,Electronics,Mobile,"6GB RAM, 128GB storage, great battery",1499900,https://via.placeholder.com/300x300?text=Galaxy+M54,manual
+AMZ-TV-001,Mi 4K Smart TV,Xiaomi,Electronics,TV,"55 inch 4K HDR",3999900,https://via.placeholder.com/300x300?text=Smart+TV,manual
+FK-FS-001,Plain Cotton T-Shirt,Zara,Fashion,Clothing,"Comfortable cotton tee",49900,https://via.placeholder.com/300x300?text=T-Shirt,manual
+AMZ-HOME-001,Non-stick Pan,WonderChef,Home,Kitchen,"Durable non-stick cookware",129900,https://via.placeholder.com/300x300?text=Pan,manual
+AMZ-SPORT-001,Yoga Mat,FitnessPro,Sports,Fitness,"Eco-friendly yoga mat",29900,https://via.placeholder.com/300x300?text=Yoga+Mat,manual
